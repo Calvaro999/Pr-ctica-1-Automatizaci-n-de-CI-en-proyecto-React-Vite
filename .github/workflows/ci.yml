@@ -2,9 +2,9 @@ name: CI - React Build Validation
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   build:
@@ -17,7 +17,7 @@ jobs:
       - name: Configurar Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: "20"
 
       - name: Instalar las dependencias
         run: npm install
@@ -30,3 +30,9 @@ jobs:
       - name: Ejecutar build de la aplicación
         run: npm run build
         working-directory: mi-app
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check formatting
+        run: npm run format:check
