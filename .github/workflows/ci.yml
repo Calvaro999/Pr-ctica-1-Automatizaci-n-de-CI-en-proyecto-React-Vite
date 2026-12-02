@@ -28,7 +28,7 @@ jobs:
         working-directory: mi-app
 
       - name: Check formatting
-        run: npm run format:ceck
+        run: npm run format:check
         working-directory: mi-app
 
       - name: Ejecutar build de la aplicación
